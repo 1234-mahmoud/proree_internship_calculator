@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Order price calculator</h1>
+      <p>Enter the price and quantity. Volume discount and tax are applied for you.</p>
+    </header>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="inputs-title">
+        <h2 id="inputs-title">Order details</h2>
+
+        <div class="field">
+          <label for="price">Price per unit</label>
+          <input type="number" id="price" min="0" step="0.01" value="250" inputmode="decimal">
+          <p class="error" id="price-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="quantity">Quantity</label>
+          <div class="stepper">
+            <button type="button" id="minus" aria-label="Decrease quantity">−</button>
+            <input type="number" id="quantity" min="1" step="1" value="12" inputmode="numeric">
+            <button type="button" id="plus" aria-label="Increase quantity">+</button>
+          </div>
+          <p class="error" id="quantity-error" role="alert"></p>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="EGP">EGP</option>
+              <option value="USD">USD</option>
+              <option value="SAR">SAR</option>
+              <option value="EUR">EUR</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tax">Tax</label>
+            <select id="tax">
+              <option value="0">No tax</option>
+              <option value="5">5%</option>
+              <option value="14" selected>14% VAT</option>
+              <option value="15">15% VAT</option>
+              <option value="custom">Custom rate</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" id="custom-tax-field" hidden>
+          <label for="custom-tax">Custom tax rate (%)</label>
+          <input type="number" id="custom-tax" min="0" max="100" step="0.1" value="10" inputmode="decimal">
+          <p class="error" id="tax-error" role="alert"></p>
+        </div>
+
+        <h3>Volume discounts</h3>
+        <table class="tiers" id="tiers">
+          <thead>
+            <tr><th>Quantity</th><th>Discount</th></tr>
+          </thead>
+          <tbody>
+            <tr data-min="1"><td>1 – 9</td><td>None</td></tr>
+            <tr data-min="10"><td>10 – 49</td><td>5%</td></tr>
+            <tr data-min="50"><td>50 – 99</td><td>10%</td></tr>
+            <tr data-min="100"><td>100 or more</td><td>15%</td></tr>
+          </tbody>
+        </table>
+
+        <button type="button" class="reset" id="reset">Reset form</button>
+      </section>
+
+      <section class="receipt" aria-labelledby="summary-title" aria-live="polite">
+        <h2 id="summary-title">Your total</h2>
+
+        <dl class="lines">
+          <div><dt>Subtotal</dt><dd id="subtotal">—</dd></div>
+          <div class="discount"><dt id="discount-label">Volume discount</dt><dd id="discount">—</dd></div>
+          <div><dt>After discount</dt><dd id="after-discount">—</dd></div>
+          <div><dt id="tax-label">Tax</dt><dd id="tax-amount">—</dd></div>
+        </dl>
+
+        <div class="total">
+          <span>Total</span>
+          <strong id="total">—</strong>
+        </div>
+
+        <p class="hint" id="hint"></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
